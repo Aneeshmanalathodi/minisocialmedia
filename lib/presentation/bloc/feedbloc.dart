@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:bloc/bloc.dart';
-import 'package:equatable/equatable.dart';
+// import 'package:equatable/equatable.dart';
 import 'package:minisocialmediafeed/domain/entities/postentity.dart';
 import 'package:minisocialmediafeed/domain/repositories/postrepository.dart';
 import 'package:minisocialmediafeed/presentation/bloc/feedevent.dart';
@@ -28,7 +28,7 @@ class FeedBloc extends Bloc<FeedEvent, FeedState> {
   ) async {
     emit(FeedLoading());
     try {
-      final posts = await postRepository.getPosts(currentPage, postsPerPage);
+      final posts = await postRepository.fetchPosts(currentPage, postsPerPage);
       emit(FeedLoaded(posts: posts, hasReachedMax: false));
       currentPage++;
     } catch (e) {
@@ -47,7 +47,7 @@ class FeedBloc extends Bloc<FeedEvent, FeedState> {
       emit(currentState.copyWith(status: FeedStatus.paginating));
 
       try {
-        final newPosts = await postRepository.getPosts(currentPage, postsPerPage);
+        final newPosts = await postRepository.fetchPosts(currentPage, postsPerPage);
         if (newPosts.isEmpty) {
           hasReachedMax = true;
           emit(currentState.copyWith(hasReachedMax: true));

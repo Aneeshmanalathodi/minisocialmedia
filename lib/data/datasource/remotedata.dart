@@ -36,6 +36,8 @@ class RemoteDataSource {
         posts.add(Post(
           id: data[i]['id'],
           userId: data[i]['userId'],
+          userName: data[i]['userName'],
+          userAvatar: data[i]['userAvatar'],
           title: data[i]['title'],
           body: data[i]['body'],
           date: DateTime.now().subtract(Duration(days: i)),
@@ -74,4 +76,8 @@ class RemoteDataSource {
       throw Exception('Failed to load user');
     }
   }
+
+  Future<void> likePost(int postId) async {}
+
+  Future<void> unlikePost(int postId) async {}
 }

@@ -25,6 +25,14 @@ class PostRepositoryImpl extends PostRepository {
   Future<User> fetchUser(int userId) {
     return remoteDataSource.fetchUser(userId);
   }
+    @override
+  Future<void> likePost(int postId) async {
+    await remoteDataSource.likePost(postId);
+  }
+    @override
+  Future<void> unlikePost(int postId) async {
+    await remoteDataSource.unlikePost(postId);
+  }
 
   @override
   Future<void> cachePosts(List<Post> posts) async {

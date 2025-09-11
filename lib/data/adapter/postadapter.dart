@@ -14,34 +14,44 @@ class PostAdapter extends TypeAdapter<Post> {
     return Post(
       id: fields[0] as int,
       userId: fields[1] as int,
-      title: fields[2] as String,
-      body: fields[3] as String,
-      date: fields[4] as DateTime,
-      media: (fields[5] as List).cast<Media>(),
-      likes: fields[6] as int,
-      comments: fields[7] as int,
+      userName: fields[2] as String,
+      userAvatar: fields[3] as String,
+      title: fields[4] as String,
+      body: fields[5] as String,
+      date: fields[6] as DateTime,
+      media: (fields[7] as List).cast<Media>(),
+      likes: fields[8] as int,
+      comments: fields[9] as int,
+      isLiked: fields[10] as bool
     );
   }
 
   @override
   void write(BinaryWriter writer, Post obj) {
     writer
-      ..writeByte(8)
+      ..writeByte(11)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
       ..write(obj.userId)
       ..writeByte(2)
-      ..write(obj.title)
+      ..write(obj.userName)
       ..writeByte(3)
-      ..write(obj.body)
+      ..write(obj.userAvatar)
       ..writeByte(4)
-      ..write(obj.date)
+      ..write(obj.title)
       ..writeByte(5)
-      ..write(obj.media)
+      ..write(obj.body)
       ..writeByte(6)
-      ..write(obj.likes)
+      ..write(obj.date)
       ..writeByte(7)
-      ..write(obj.comments);
+      ..write(obj.media)
+      ..writeByte(8)
+      ..write(obj.likes)
+      ..writeByte(9)
+      ..write(obj.comments)
+      ..writeByte(10)
+      ..write(obj.isLiked);
+
   }
 }

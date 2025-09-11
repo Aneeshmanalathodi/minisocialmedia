@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:mini_social_media_feed/core/theme/app_theme.dart';
-import 'package:mini_social_media_feed/data/datasources/local/local_database.dart';
-import 'package:mini_social_media_feed/data/repositories/post_repository_impl.dart';
-import 'package:mini_social_media_feed/domain/repositories/post_repository.dart';
-import 'package:mini_social_media_feed/presentation/bloc/feed/feed_bloc.dart';
-import 'package:mini_social_media_feed/presentation/pages/feed_page.dart';
+
 import 'package:minisocialmediafeed/core/theme/apptheme.dart';
-import 'package:minisocialmediafeed/data/datasource/postdatasource.dart';
+import 'package:minisocialmediafeed/data/datasource/postdatasource.dart' show LocalDatabase;
+import 'package:minisocialmediafeed/data/datasource/remotedata.dart';
+
 import 'package:minisocialmediafeed/data/repositories/postrepositoryimpl.dart';
 import 'package:minisocialmediafeed/domain/repositories/postrepository.dart';
 import 'package:minisocialmediafeed/presentation/bloc/feedbloc.dart';
@@ -19,13 +16,17 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
   await LocalDatabase.init();
-  runApp(MyApp());
+
+  final remoteDataSource = RemoteDataSource(); 
+  final postRepository = PostRepositoryImpl(remoteDataSource: remoteDataSource);
+
+  runApp(MyApp(postRepository: postRepository));
 }
 
 class MyApp extends StatelessWidget {
-  final PostRepository postRepository = PostRepositoryImpl(remoteDataSource: null);
+  final PostRepository postRepository;
 
-  MyApp({super.key});
+  const MyApp({super.key,required this.postRepository});
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +42,7 @@ class MyApp extends StatelessWidget {
         theme: AppTheme.lightTheme,
         darkTheme: AppTheme.darkTheme,
         themeMode: ThemeMode.system,
-        home: const FeedPage(),
+        home: const FeedPage(), // Make sure FeedScreen is implemented
         debugShowCheckedModeBanner: false,
       ),
     );
